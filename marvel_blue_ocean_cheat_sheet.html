@@ -1,0 +1,305 @@
+
+<h2 class="sr-only">Marvel Way Blue Ocean Strategy cheat sheet covering ERRC framework, Six Paths, non-customers, and case question answers</h2>
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-sans); }
+.sheet { padding: 1.5rem 0; }
+.header { margin-bottom: 1.5rem; }
+.title { font-size: 20px; font-weight: 500; color: var(--color-text-primary); }
+.subtitle { font-size: 13px; color: var(--color-text-secondary); margin-top: 4px; }
+.section { margin-bottom: 1.5rem; }
+.section-label { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-tertiary); margin-bottom: 8px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 12px 14px; }
+.card-accent-red { border-left: 3px solid #E24B4A; border-radius: 0 var(--border-radius-lg) var(--border-radius-lg) 0; }
+.card-accent-blue { border-left: 3px solid #378ADD; border-radius: 0 var(--border-radius-lg) var(--border-radius-lg) 0; }
+.card-accent-green { border-left: 3px solid #639922; border-radius: 0 var(--border-radius-lg) var(--border-radius-lg) 0; }
+.card-accent-amber { border-left: 3px solid #BA7517; border-radius: 0 var(--border-radius-lg) var(--border-radius-lg) 0; }
+.card-accent-purple { border-left: 3px solid #534AB7; border-radius: 0 var(--border-radius-lg) var(--border-radius-lg) 0; }
+.card-accent-teal { border-left: 3px solid #0F6E56; border-radius: 0 var(--border-radius-lg) var(--border-radius-lg) 0; }
+.card h3 { font-size: 12px; font-weight: 500; color: var(--color-text-secondary); margin-bottom: 6px; }
+.card p, .card li { font-size: 12px; color: var(--color-text-primary); line-height: 1.55; }
+.card ul { padding-left: 14px; }
+.card li { margin-bottom: 3px; }
+.badge { display: inline-block; font-size: 10px; font-weight: 500; padding: 2px 8px; border-radius: 99px; margin-right: 4px; margin-bottom: 4px; }
+.badge-red { background: #FCEBEB; color: #A32D2D; }
+.badge-blue { background: #E6F1FB; color: #185FA5; }
+.badge-green { background: #EAF3DE; color: #3B6D11; }
+.badge-amber { background: #FAEEDA; color: #854F0B; }
+.badge-purple { background: #EEEDFE; color: #3C3489; }
+.badge-teal { background: #E1F5EE; color: #0F6E56; }
+.badge-gray { background: #F1EFE8; color: #5F5E5A; }
+.pill-row { display: flex; flex-wrap: wrap; margin-top: 6px; }
+.errc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.errc-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 12px 14px; }
+.errc-e { border-top: 3px solid #E24B4A; }
+.errc-r1 { border-top: 3px solid #BA7517; }
+.errc-r2 { border-top: 3px solid #378ADD; }
+.errc-c { border-top: 3px solid #639922; }
+.errc-title { font-size: 13px; font-weight: 500; margin-bottom: 2px; }
+.errc-action { font-size: 10px; color: var(--color-text-secondary); margin-bottom: 8px; }
+.errc-card li { font-size: 12px; line-height: 1.55; margin-bottom: 3px; }
+.divider { border: none; border-top: 0.5px solid var(--color-border-tertiary); margin: 1.5rem 0; }
+.q-row { margin-bottom: 10px; }
+.q-num { font-size: 11px; font-weight: 500; color: var(--color-text-tertiary); }
+.q-text { font-size: 12px; font-weight: 500; color: var(--color-text-primary); margin: 2px 0; }
+.q-ans { font-size: 12px; color: var(--color-text-primary); line-height: 1.6; }
+.highlight { background: #EEEDFE; color: #3C3489; padding: 1px 5px; border-radius: 4px; font-weight: 500; }
+.timeline { display: flex; gap: 0; margin-bottom: 10px; }
+.tl-item { flex: 1; padding: 10px 12px; font-size: 11px; position: relative; }
+.tl-item:not(:last-child):after { content: '→'; position: absolute; right: -8px; top: 50%; transform: translateY(-50%); color: var(--color-text-tertiary); font-size: 14px; z-index:1; }
+.tl-good { background: #E1F5EE; border-radius: var(--border-radius-md); color: #085041; }
+.tl-bad { background: #FCEBEB; border-radius: var(--border-radius-md); color: #791F1F; }
+.tl-good-2 { background: #EEEDFE; border-radius: var(--border-radius-md); color: #26215C; }
+.tl-label { font-weight: 500; font-size: 10px; display: block; margin-bottom: 2px; }
+.stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
+.stat { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 10px; text-align: center; }
+.stat-num { font-size: 18px; font-weight: 500; color: var(--color-text-primary); }
+.stat-label { font-size: 10px; color: var(--color-text-secondary); margin-top: 2px; }
+</style>
+
+<div class="sheet">
+
+<div class="header">
+  <div class="title">The Marvel Way — blue ocean strategy cheat sheet</div>
+  <div class="subtitle">INSEAD case | Prof. Camus | EMBA 2027A Strategy</div>
+</div>
+
+<div class="section">
+  <div class="section-label">Marvel's three blue ocean eras</div>
+  <div class="timeline">
+    <div class="tl-item tl-good">
+      <span class="tl-label">1961–1965 (Blue ocean 1)</span>
+      Original characters for college students. Escaped DC's children's market.
+    </div>
+    <div class="tl-item tl-bad">
+      <span class="tl-label">1968–1996 (Red ocean)</span>
+      Cadence + Perelman. Value extraction. Bankruptcy 1996.
+    </div>
+    <div class="tl-item tl-good">
+      <span class="tl-label">1999–2004 (Stabilization)</span>
+      Cuneo heals culture. Licenses to Sony/Fox. Proves character viability.
+    </div>
+    <div class="tl-item tl-good-2">
+      <span class="tl-label">2004–2015 (Blue ocean 2)</span>
+      MCU. Wagon Wheel. $9.3B. Acquired by Disney for $4.2B.
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-label">ERRC grid — Marvel Cinematic Universe</div>
+  <div class="errc-grid">
+    <div class="errc-card errc-e">
+      <div class="errc-title" style="color:#A32D2D;">❌ Eliminate</div>
+      <div class="errc-action">Cost drivers with no buyer value</div>
+      <ul>
+        <li>Hollywood studio overhead — glamorous offices, Lamborghinis, free lunches</li>
+        <li>Single-movie character stories with no continuity</li>
+        <li>Dependence on any one actor/director for narrative</li>
+        <li>Traditional storyboards (→ replaced with comic pages)</li>
+      </ul>
+    </div>
+    <div class="errc-card errc-r1">
+      <div class="errc-title" style="color:#854F0B;">🔽 Reduce</div>
+      <div class="errc-action">Below industry standard</div>
+      <ul>
+        <li>A-list star salaries — locked in rising talent early via long contracts</li>
+        <li>Middle management layers — enabled faster decisions</li>
+        <li>Elaborate scenes with no buyer value (cave dialogue vs. 10-truck chase)</li>
+        <li>Creative control ceded to individual directors</li>
+      </ul>
+    </div>
+    <div class="errc-card errc-r2">
+      <div class="errc-title" style="color:#185FA5;">🔼 Raise</div>
+      <div class="errc-action">Above industry standard</div>
+      <ul>
+        <li>Storytelling quality — characters with real human flaws</li>
+        <li>Emotional identification (alienation, anger, responsibility, ego)</li>
+        <li>Narrative continuity and universe coherence across films</li>
+        <li>Cost consciousness — "Marvel Way" Toy Biz frugality in Hollywood</li>
+      </ul>
+    </div>
+    <div class="errc-card errc-c">
+      <div class="errc-title" style="color:#3B6D11;">✨ Create</div>
+      <div class="errc-action">Never existed before</div>
+      <ul>
+        <li>Marvel Cinematic Universe — interconnected narrative universe</li>
+        <li>Post-credits scene as universe-building tool (Nick Fury scene)</li>
+        <li>$525M non-recourse financing — characters as collateral</li>
+        <li>The Wagon Wheel — IP hub × monetization spokes × synergy rim</li>
+        <li>Creative Committee — institutional guardian of narrative integrity</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-label">Six paths framework</div>
+  <div class="grid-3">
+    <div class="card card-accent-purple">
+      <h3>Path 1 — alternative industries</h3>
+      <p>Drew from serialized TV drama, literary character fiction, soap opera continuity — not existing superhero cinema</p>
+    </div>
+    <div class="card card-accent-blue">
+      <h3>Path 2 — strategic groups</h3>
+      <p>Ignored big-budget star blockbusters AND cheap superhero films. Created a third category: character-driven franchise cinema</p>
+    </div>
+    <div class="card card-accent-teal">
+      <h3>Path 3 — buyer groups</h3>
+      <p>Shifted from "superhero fans" to anyone who connects with human struggle: alienation, anger, responsibility, ego</p>
+    </div>
+    <div class="card card-accent-amber">
+      <h3>Path 4 — complementary products</h3>
+      <p>Built the Wagon Wheel deliberately. Movies feed toys, toys feed comics, games feed back to movies. Each spoke multiplied the others</p>
+    </div>
+    <div class="card card-accent-red">
+      <h3>Path 5 — functional/emotional</h3>
+      <p>Existing films competed on spectacle (functional). Marvel competed on emotional identification — people first, superheroes second</p>
+    </div>
+    <div class="card card-accent-green">
+      <h3>Path 6 — time</h3>
+      <p>Post-9/11 appetite for complex heroes. Audiences trained by prestige TV to follow long arcs. Rise of serialized storytelling culture</p>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-label">Non-customers Marvel targeted</div>
+  <div class="grid-3">
+    <div class="card card-accent-teal">
+      <h3>Tier 1 — soon-to-be</h3>
+      <p>Casual moviegoers who saw a film occasionally (Blade, X-Men) but had no loyalty. Converted through emotional character investment — once they cared about Tony Stark, they returned for every film</p>
+    </div>
+    <div class="card card-accent-purple">
+      <h3>Tier 2 — refusing</h3>
+      <p>Adults and women who dismissed superhero films as juvenile spectacle. Iron Man 1 is more love story than superhero movie — explicitly designed for this audience. Grossed $585M</p>
+    </div>
+    <div class="card card-accent-blue">
+      <h3>Tier 3 — unexplored</h3>
+      <p>International audiences, older adults, anyone who'd never read a comic. X-Men's alienation, Hulk's anger, Spider-Man's responsibility — universal human experiences needing no comics knowledge</p>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-label">Value extraction vs. value innovation</div>
+  <div class="grid-2">
+    <div class="card card-accent-red">
+      <h3>Value extraction (Perelman)</h3>
+      <p>Assumes fixed value pool. Squeeze more out for yourself.<br><br>
+      Raised prices → created collector bubble → sold junk bonds → paid $300M to himself → distribution consolidation killed retailers → bankruptcy 1996.<br><br>
+      <strong style="color:#A32D2D;">Short-term spike. Long-term destruction.</strong></p>
+    </div>
+    <div class="card card-accent-green">
+      <h3>Value innovation (Perlmutter/Cuneo/Maisel)</h3>
+      <p>Creates new value that didn't exist before — for buyers AND company simultaneously.<br><br>
+      Stabilize → ERRC → MCU → Wagon Wheel → $9.3B in film revenue → Disney acquisition at $4.2B.<br><br>
+      <strong style="color:#3B6D11;">Compounding returns. Each spoke multiplies the others.</strong></p>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-label">The Wagon Wheel (key concept)</div>
+  <div class="card">
+    <div class="pill-row">
+      <span class="badge badge-purple">Hub = IP/Characters</span>
+      <span class="badge badge-teal">Spoke 1: Comic books</span>
+      <span class="badge badge-blue">Spoke 2: Toys</span>
+      <span class="badge badge-green">Spoke 3: Motion pictures</span>
+      <span class="badge badge-amber">Spoke 4: Licensing</span>
+      <span class="badge badge-red">Spoke 5: Video games</span>
+      <span class="badge badge-gray">Spoke 6+: TV, theme parks, merchandise</span>
+    </div>
+    <p style="margin-top:8px; font-size:12px; color: var(--color-text-secondary);">Rim = synergy between all spokes. Bankruptcy = 2 spokes (wobbly wheel). MCU = 10+ spokes (self-reinforcing flywheel). Holy grail: own and control your IP to maximize spokes.</p>
+  </div>
+</div>
+
+<hr class="divider">
+
+<div class="section">
+  <div class="section-label">Case questions — recitation answers</div>
+
+  <div class="q-row">
+    <div class="q-num">Q1</div>
+    <div class="q-text">Why does competitive strategy fail to explain Marvel's success?</div>
+    <div class="q-ans">Competitive strategy assumes a <span class="highlight">fixed market with defined rivals</span>. It asks how to beat competitors within the existing industry. Marvel didn't compete — it created a new market space (the MCU) that had no precedent. Porter's Five Forces in 2004 would have predicted failure: high star power, strong studio rivalry, demanding audiences. It cannot explain why the characters — not the stars — became the draw, or why interconnectivity compounded audience investment.</div>
+  </div>
+
+  <div class="q-row" style="margin-top:12px;">
+    <div class="q-num">Q2</div>
+    <div class="q-text">Would more movie stars have produced better films?</div>
+    <div class="q-ans">No. Three reasons: (1) <span class="highlight">Characters were the stars</span> — audience bought Tony Stark, not RDJ. (2) A-list fees would have erased Marvel's 30% cost advantage — the structural foundation of the strategy. (3) Star-driven productions demand creative control — incompatible with the Creative Committee's universe-wide narrative management. The lean, controllable cast was a feature, not a compromise.</div>
+  </div>
+
+  <div class="q-row" style="margin-top:12px;">
+    <div class="q-num">Q3</div>
+    <div class="q-text">Did Marvel break the value/cost trade-off?</div>
+    <div class="q-ans">Yes. Classic trade-off says: higher quality costs more. Marvel broke both sides simultaneously. <span class="highlight">Cost went down</span> via eliminating Hollywood overhead (30% savings), reducing star salaries, cutting middle management. <span class="highlight">Value went up</span> via the MCU's interconnected narrative, Wagon Wheel compounding, and character-first storytelling. The enabling mechanism: $525M non-recourse financing secured against characters — separated film risk from core business risk entirely.</div>
+  </div>
+
+  <div class="q-row" style="margin-top:12px;">
+    <div class="q-num">Q4</div>
+    <div class="q-text">Value extraction vs. value innovation — long-term financial impact?</div>
+    <div class="q-ans"><span class="highlight">Value extraction (Perelman)</span>: raises prices, creates bubbles, borrows against assets, pays dividends to self. Short-term: stock soared, IPO raised $70M, Perelman pocketed ~$300M. Long-term: bankruptcy 1996. Value is finite — you eventually run out. <span class="highlight">Value innovation (Perlmutter/Maisel)</span>: creates new value through ERRC. Each Wagon Wheel spoke multiplies others. From near-bankruptcy to Disney acquisition at $4.2B in a decade. Value is generative — each creation expands the pool.</div>
+  </div>
+
+  <div class="q-row" style="margin-top:12px;">
+    <div class="q-num">Q5</div>
+    <div class="q-text">Who were Marvel's non-customers?</div>
+    <div class="q-ans"><span class="highlight">Tier 1 (soon-to-be)</span>: Casual occasional moviegoers with no loyalty to the genre — converted through emotional character investment. <span class="highlight">Tier 2 (refusing)</span>: Adults and women who dismissed superhero films as juvenile — targeted with Iron Man as a love story ($585M). <span class="highlight">Tier 3 (unexplored)</span>: International audiences, older adults, anyone who'd never read a comic — reached through universal human themes: alienation (X-Men), anger (Hulk), responsibility (Spider-Man).</div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-label">Key stats for recitation</div>
+  <div class="stat-row">
+    <div class="stat">
+      <div class="stat-num">$713M</div>
+      <div class="stat-label">Avg Marvel-produced film revenue</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">$339M</div>
+      <div class="stat-label">Avg non-Marvel film revenue</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">$4.2B</div>
+      <div class="stat-label">Disney acquisition price (2009)</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">$525M</div>
+      <div class="stat-label">Non-recourse financing secured</div>
+    </div>
+  </div>
+  <div class="stat-row">
+    <div class="stat">
+      <div class="stat-num">30%</div>
+      <div class="stat-label">Cost advantage over studios</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">$9.3B</div>
+      <div class="stat-label">Marvel-produced film total (1999–2015)</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">$1.43</div>
+      <div class="stat-label">Stock price in 2001</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">$54.03</div>
+      <div class="stat-label">Stock price at Disney acquisition</div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-label">The one-line summary to open any answer</div>
+  <div class="card" style="border: 0.5px solid var(--color-border-secondary); background: var(--color-background-secondary);">
+    <p style="font-size:13px; font-style: italic; color: var(--color-text-primary); line-height: 1.7;">"Marvel didn't make better superhero movies. It created an entirely new category — the interconnected cinematic universe — that made competition irrelevant by targeting audiences the entire industry had ignored, simultaneously lowering costs and raising value through the ERRC framework."</p>
+  </div>
+</div>
+
+</div>
